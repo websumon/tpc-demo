@@ -4,6 +4,8 @@ use \Elementor\Controls_Manager;
 use \Elementor\Group_Control_Box_Shadow;
 use \Elementor\Group_Control_Typography;
 use \Elementor\Group_Control_Image_Size;
+use \Elementor\Group_Control_Border;
+use \Elementor\Group_Control_Background;
 use \Elementor\Utils;
 use \Elementor\Widget_Base;
 
@@ -375,21 +377,76 @@ class Demo_Elementor_Widget_Category_Box extends Widget_Base {
         );
 
         $this->add_responsive_control(
-			'image_border_radius',
+            'image_wrapper_size',
+            [
+                'label'      => __('Image Wrapper Size', 'demo-core'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 700,
+                        'step' => 1,
+                    ],
+                ],
+                'default'    => [
+                    'unit' => 'px',
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .category-box-wrapper .category-img-wrapper' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+			'image_wrapper_padding',
 			[
-				'label' => esc_html__( 'Image Border Radius', 'demo-core' ),
+				'label' => esc_html__( 'Image Wrapper Padding', 'demo-core' ),
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px' ],
 				'default' => [
 					'unit' => 'px',
 				],
 				'selectors' => [
+					'{{WRAPPER}} .category-box-wrapper .category-img-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);   
+        
+
+        $this->add_responsive_control(
+			'image_border_radius',
+			[
+				'label' => esc_html__( 'Image Border Radius', 'demo-core' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'default' => [
+					'unit' => 'px',
+				],
+				'selectors' => [
 					'{{WRAPPER}} .category-box-wrapper .category-img-wrapper' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .category-box-wrapper .category-img-wrapper img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					// '{{WRAPPER}} .category-box-wrapper .category-img-wrapper img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
 
+
+        $this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name' => 'image_wrapper_background',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .category-box-wrapper .category-img-wrapper',
+			]
+		);
+
+        $this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name' => 'image_wrapper_border',
+				'selector' => '{{WRAPPER}} .category-box-wrapper .category-img-wrapper',
+			]
+		);
 
         $this->add_control(
 			'image_box_shadow_options',
