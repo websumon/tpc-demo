@@ -508,7 +508,17 @@
     }
 
     
-
+    var WidgetContentFilter = function($scope, $) {
+        $('.content-fade-effect').isotope({
+            // disable scale transform transition when hiding
+            hiddenStyle: {
+              opacity: 0
+            },
+            visibleStyle: {
+              opacity: 1
+            }
+          })
+    };
     var WidgetMarqueeHandler = function($scope, $) {
 
       
@@ -609,6 +619,7 @@
         elementorFrontend.hooks.addAction('frontend/element_ready/demo-services-box.default', WidgetServiceCarouselHandler);
         elementorFrontend.hooks.addAction('frontend/element_ready/demo-animation.default', WidgetAnimationHandler);
         elementorFrontend.hooks.addAction('frontend/element_ready/demo-nav-menu.default', WidgetNavMenuHandler);
+        elementorFrontend.hooks.addAction('frontend/element_ready/demo-content-filter-addons.default', WidgetContentFilter);
 
 
         elementorFrontend.hooks.addAction('frontend/element_ready/demo-content-marquee-addons.default', WidgetMarqueeHandler);

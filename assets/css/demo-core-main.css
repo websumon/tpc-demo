@@ -5431,6 +5431,10 @@ ul.footer-navigation-menu {
         transition: .5s;
     }
 }
+/* Demo Content Filter */
+.demo-content-filter .demo-filter-content {
+    width: 100%;
+}
 
 /************************************ Demo Category Box Addon ******************************/
 .category-box-wrapper .category-img-wrapper{
@@ -5447,7 +5451,11 @@ ul.footer-navigation-menu {
     margin-top: 20px;
 }
 
-
+@media only screen and (max-width: 767px){
+    .category-box-wrapper.demo-parallax-disable-at-small-tablet{
+        transform: none !important;
+    }
+}
 
 
 /**
