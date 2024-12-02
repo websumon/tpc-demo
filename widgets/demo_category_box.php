@@ -533,7 +533,7 @@ class Demo_Elementor_Widget_Category_Box extends Widget_Base {
             };
     
             if ( 'yes' === $settings['disable_parallax_at_responsive_small_tablet'] ) {
-                $this->add_render_attribute( 'container', 'class', 'category-box-wrapper demo-parallax-disable-at-small-tablet' );
+                $this->add_render_attribute( 'container', 'class', 'category-box-wrapper demo-cat-box-parallax-disable-at-small-tablet' );
             };
 
         }

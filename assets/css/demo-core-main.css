@@ -5437,14 +5437,17 @@ ul.footer-navigation-menu {
 }
 
 /************************************ Demo Category Box Addon ******************************/
-.category-box-wrapper .category-img-wrapper{
+.category-box-wrapper .category-img-wrapper {
+    display: inline-flex;
     border-radius: 10px;
     transition: .5s;
+    box-shadow: 0px 0px 87px 0px rgba(0, 0, 0, 0.16);
+    align-items: center;
+    justify-content: center;
 }
 .category-box-wrapper .category-img-wrapper img{
     overflow: hidden;
     border-radius: 10px;
-    box-shadow: 0px 0px 87px 0px rgba(0, 0, 0, 0.16);
 }
 .category-box-wrapper .title{
     margin-bottom: 0;
@@ -5452,7 +5455,7 @@ ul.footer-navigation-menu {
 }
 
 @media only screen and (max-width: 767px){
-    .category-box-wrapper.demo-parallax-disable-at-small-tablet{
+    .category-box-wrapper.demo-cat-box-parallax-disable-at-small-tablet{
         transform: none !important;
     }
 }
