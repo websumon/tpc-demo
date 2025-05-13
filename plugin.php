@@ -200,6 +200,7 @@ class Plugin {
 		include_once( __DIR__ . '/widgets/demo_moving_testimonials.php' );
 		include_once( __DIR__ . '/widgets/demo_logo.php' );
 		include_once( __DIR__ . '/widgets/nav-menu.php' );
+		include_once( __DIR__ . '/widgets/demo_content_filter.php' );
 		// include_once( __DIR__ . '/widgets/demo_section_1.php' );
 		// include_once( __DIR__ . '/widgets/demo_section_2.php' );
 		// include_once( __DIR__ . '/widgets/demo_section_3.php' );
@@ -341,6 +342,7 @@ class Plugin {
 		\Elementor\Plugin::instance()->widgets_manager->register( new Widgets\Demo_Elementor_Widget_Moving_Testimonial() );
 		\Elementor\Plugin::instance()->widgets_manager->register( new Widgets\Demo_Elementor_Widget_Logo() );
 		\Elementor\Plugin::instance()->widgets_manager->register( new HF\Widgets\Demo_Nav_Menu() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new Widgets\Demo_Elementor_Widget_Content_Filter() );
 		//\Elementor\Plugin::instance()->widgets_manager->register( new Widgets\Demo_Elementor_Widget_Section_1() );
 		// \Elementor\Plugin::instance()->widgets_manager->register( new Widgets\Demo_Elementor_Widget_Section_2() );
 		// \Elementor\Plugin::instance()->widgets_manager->register( new Widgets\Demo_Elementor_Widget_Section_3() );

@@ -261,7 +261,7 @@ class Demo_Elementor_Widget_Category_Box extends Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'disable_parallax_at_responsive_big_tablet',
             [
                 'label'        => __( 'Disable Parallax at Big Tablet.', 'demo-core' ),
@@ -274,16 +274,16 @@ class Demo_Elementor_Widget_Category_Box extends Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'disable_parallax_at_responsive_small_tablet',
             [
-                'label'        => __( 'Disable Parallax at Big Tablet.', 'demo-core' ),
+                'label'        => __( 'Disable Parallax at Small Device.', 'demo-core' ),
                 'type'         => Controls_Manager::SWITCHER,
                 'label_on'     => __( 'Enable', 'demo-core' ),
                 'label_off'    => __( 'Disable', 'demo-core' ),
                 'default'      => 'no',
                 'return_value' => 'yes',
-                'label'        => __( 'Disable Parallax at Responsive Devices ( screen size < 992px ).', 'demo-core' ),
+                'label'        => __( 'Disable Parallax at Responsive Devices ( screen size < 767px ).', 'demo-core' ),
             ]
         );
 
@@ -533,7 +533,7 @@ class Demo_Elementor_Widget_Category_Box extends Widget_Base {
             };
     
             if ( 'yes' === $settings['disable_parallax_at_responsive_small_tablet'] ) {
-                $this->add_render_attribute( 'container', 'class', 'category-box-wrapper demo-parallax-disable-at-small-tablet' );
+                $this->add_render_attribute( 'container', 'class', 'category-box-wrapper demo-cat-box-parallax-disable-at-small-tablet' );
             };
 
         }
@@ -544,9 +544,11 @@ class Demo_Elementor_Widget_Category_Box extends Widget_Base {
                     echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'item_imagesize', 'item_image' );
                 echo '</div>';
 
-                echo '<'.$settings['title_tag'].' class="title">';
-                    echo $settings['text'];
-                echo'</'.$settings['title_tag'].'>';
+                if($settings['text']){
+                    echo '<'.$settings['title_tag'].' class="title">';
+                        echo $settings['text'];
+                    echo'</'.$settings['title_tag'].'>';
+                }
             echo '</div>';
         echo '</div>';
    
