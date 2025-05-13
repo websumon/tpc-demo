@@ -526,14 +526,14 @@ class Course_Filter extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'apply_filter_button',
-            [
-                'label'      => __( 'Apply Filter Button', 'demo-core' ),
-                'type'       => Controls_Manager::TEXT,
-                'default'    => __( 'Apply Filter', 'demo-core' )
-            ]
-        );
+        // $this->add_control(
+        //     'apply_filter_button',
+        //     [
+        //         'label'      => __( 'Apply Filter Button', 'demo-core' ),
+        //         'type'       => Controls_Manager::TEXT,
+        //         'default'    => __( 'Apply Filter', 'demo-core' )
+        //     ]
+        // );
 
         $this->add_control(
             'reset_filter_button',
