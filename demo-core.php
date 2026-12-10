@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Demo Core
  * Description: This plugin contains all necessary custom post types, functionalities, widgets and custom Elementor widget for Demo Theme.
- * Version:     9.0.0
+ * Version:     9.0.1
  * Author:      Pixelcurve
  * Author URI:  https://pixelcurve.com/
  * Text Domain: demo-core

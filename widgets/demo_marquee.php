@@ -32,6 +32,11 @@ class Demo_Elementor_Widget_Content_Marquee  extends Widget_Base {
 		return [ 'demo-marquee','demo-active' ];
 	}
 
+
+    public function get_style_depends() {
+        return [ 'demo-marquee' ];
+    }
+
 	public function get_categories() {
 		return [ 'demo-core' ];
 	}

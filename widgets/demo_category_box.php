@@ -37,9 +37,13 @@ class Demo_Elementor_Widget_Category_Box extends Widget_Base {
         return ['category', 'image box', 'animation', 'addons'];
     }
     
-    public function get_help_url() {
-        return 'https://thepixelcurve.com/docs/general-widgets/call-to-action-widget/';
+    public function get_script_depends() {
+        return [
+            // 'demo-active',
+            'edubin-animation',
+        ];
     }
+
     protected function register_controls() {
 
         $this->start_controls_section(

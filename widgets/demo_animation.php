@@ -14,7 +14,7 @@ use \Elementor\Icons_Manager;
 use \Elementor\Utils;
 use \Elementor\Widget_Base;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) exit;
 class Demo_Animation extends Widget_Base {
 
 	public function get_name() {
@@ -29,9 +29,13 @@ class Demo_Animation extends Widget_Base {
         return 'demo-elementor-icon eicon-animation';
     }
 
-	public function get_script_depends() {
-        return [ 'jquery-tilt', 'demo-animation' ];
+	public function get_style_depends() {
+        return [ 'edubin-animation' ];
 	}
+
+    public function get_script_depends() {
+        return [ 'jquery-tilt', 'edubin-animation' ];
+    }
 
 	public function get_keywords() {
 		return [ 'demo', '3d', 'effect', 'hover', 'image', 'tilt', 'parallax', 'mouse', 'move', 'tracker', 'scrolling', 'animation', 'vertical', 'horizontal' ];

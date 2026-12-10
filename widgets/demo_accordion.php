@@ -39,7 +39,11 @@ class Demo_Accordion extends Widget_Base {
             'demo-active',
         ];
     }
-
+    public function get_style_depends() {
+        return [ 
+            'edubin-accordion', 
+        ]; 
+    }
     protected function register_controls() {
 
         $this->start_controls_section(
